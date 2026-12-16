@@ -1,3 +1,4 @@
+{ pkgs, ... }:
 {
   # complex plugin configs get their own files
   imports = [
@@ -16,8 +17,15 @@
   colorschemes.nightfox = {
     enable = true;
     flavor = "duskfox";
+
+    package = pkgs.vimPlugins.nightfox-nvim.overrideAttrs (old: {
+      # Vim compatibility code is not used during normal Neovim startup.
+      nvimSkipModules = (old.nvimSkipModules or [ ]) ++ [
+        "nightfox.lib.vim.init"
+      ];
+    });
   };
-  # plugins using mostly default settings get configured here
+
   plugins = {
     # lazy loading
     lz-n.enable = true;

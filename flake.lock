@@ -108,14 +108,14 @@
       "locked": {
         "lastModified": 1797386468,
         "narHash": "sha256-fS7qEf3TEPtVOCe4zN+R7R+oGydb0PsXrTuMetzYzIs=",
-        "owner": "AvengeMedia",
-        "repo": "dms-plugin-registry",
+        "owner": "duxlabs-dev",
+        "repo": "dux-plugin-registry",
         "rev": "bd3124adbb1d093686cfc5b6811f1a1e600c9f8b",
         "type": "github"
       },
       "original": {
-        "owner": "AvengeMedia",
-        "repo": "dms-plugin-registry",
+        "owner": "duxlabs-dev",
+        "repo": "dux-plugin-registry",
         "type": "github"
       }
     },
