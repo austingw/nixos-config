@@ -58,7 +58,7 @@
         };
       };
     };
-    displayManager.dms-greeter = {
+    displayManager.dux-greeter = {
       enable = true;
       compositor.name = "niri";
       configHome = "/home/austin";
@@ -74,16 +74,16 @@
 
   programs = {
     niri.enable = true;
-    dms-shell = {
+    dux-shell = {
       enable = true;
       systemd.enable = true;
       plugins = {
         dankterminaltheme.enable = true;
       };
     };
-    dsearch = {
+    dux-search = {
       enable = true;
-      package = pkgs.dsearch;
+      package = pkgs.dux-search;
       systemd = {
         enable = true;
         target = "default.target";
