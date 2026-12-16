@@ -375,7 +375,7 @@
         }
         {
           window-rule._children = [
-            { match._props.app-id = "^org\\.quickshell$"; }
+            { match._props.app-id = "^dev\\.duxlabs\\.shell$"; }
             { open-floating = true; }
           ];
         }

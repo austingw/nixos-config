@@ -7,11 +7,11 @@
 let
   regenerateDmsTheme = pkgs.writeShellScript "regenerate-dms-theme" ''
     for ((attempt = 0; attempt < 50; attempt++)); do
-      mode="$(${lib.getExe pkgs.dms-shell} ipc call theme getMode 2>/dev/null)"
+      mode="$(${lib.getExe pkgs.dux-shell} ipc call theme getMode 2>/dev/null)"
       if [[ "$mode" == "dark" || "$mode" == "light" ]]; then
         # DMS 1.5.3 skips custom-theme generation during its matugen startup race.
         sleep 1
-        exec ${lib.getExe pkgs.dms-shell} ipc call theme "$mode"
+        exec ${lib.getExe pkgs.dux-shell} ipc call theme "$mode"
       fi
       sleep 0.1
     done
@@ -25,10 +25,10 @@ in
       ExecStartPost=${regenerateDmsTheme}
     '';
 
-    "DankMaterialShell/settings.json".text = builtins.toJSON {
+    "dms/settings.json".text = builtins.toJSON {
       currentThemeName = "custom";
       currentThemeCategory = "registry";
-      customThemeFile = "/home/austin/.config/DankMaterialShell/themes/duskfox/theme.json";
+      customThemeFile = "/home/austin/.config/dms/themes/duskfox/theme.json";
 
       cornerRadius = 0;
       barElevationEnabled = false;
@@ -132,7 +132,7 @@ in
       configVersion = 13;
     };
 
-    "DankMaterialShell/themes/duskfox/theme.json" = {
+    "dms/themes/duskfox/theme.json" = {
       source = ./duskfox-theme.json;
       force = true;
     };
