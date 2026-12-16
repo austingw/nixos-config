@@ -14,6 +14,7 @@
 
       bazecor
       brave
+      firefox
       nerd-fonts.departure-mono
       opencode
       uv
