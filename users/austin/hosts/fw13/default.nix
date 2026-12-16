@@ -3,7 +3,7 @@
 {
   imports = [
 
-    ./dms.nix
+    ./dux.nix
     ./icons.nix
     ./niri.nix
   ];
